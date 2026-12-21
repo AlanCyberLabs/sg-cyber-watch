@@ -1,0 +1,8 @@
+# Files in the repo that must not be served as website assets.
+.git
+.github
+.assetsignore
+.nojekyll
+wrangler.jsonc
+README.md
+CLOUDFLARE.md
