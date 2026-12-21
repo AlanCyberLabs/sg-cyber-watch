@@ -1,0 +1,12 @@
+// Cloudflare Workers static-assets config for the SG Cyber Watch public copy.
+// Workers Builds deploys this on every push to main (the 2-hourly feed refresh pushes index.html).
+{
+  "name": "sg-cyber-watch",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "."
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
