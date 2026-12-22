@@ -1,11 +1,18 @@
-// Cloudflare Workers static-assets config for the SG Cyber Watch public copy.
+// Cloudflare Workers config for the SG Cyber Watch public copy.
 // Workers Builds deploys this on every push to main (the 2-hourly feed refresh pushes index.html).
 {
   "name": "sg-cyber-watch",
   "compatibility_date": "2026-12-21",
+  "main": "src/worker.js",
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/videos", "/videos/*"]
   },
+  // The bucket must exist before this is deployed, or the deploy fails.
+  "r2_buckets": [
+    { "binding": "VIDEOS", "bucket_name": "sg-cyber-watch-videos" }
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true }

@@ -4,5 +4,6 @@
 .assetsignore
 .nojekyll
 wrangler.jsonc
+src
 README.md
 CLOUDFLARE.md
