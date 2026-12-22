@@ -9,3 +9,6 @@ The same `index.html` can be served by Cloudflare Workers (static assets) with W
 so every feed push redeploys it. `wrangler.jsonc` holds the Worker config, `_headers` the security headers
 (CSP, HSTS, nosniff, referrer and permissions policies), and `.assetsignore` keeps repo files from being served.
 GitHub Pages ignores these files.
+
+`src/worker.js` serves the video pages at `/videos` from the private R2 bucket `sg-cyber-watch-videos` (binding `VIDEOS`).
+Only videos listed in the bucket's `catalog.json` are public. No keys or videos are kept in this repo.
