@@ -1,6 +1,7 @@
 // SG Cyber Watch Worker. index.html and other files are served as static assets.
-// This code only handles /videos (page), /videos/<id> (one video) and /videos/media/<file> (R2 objects).
-// The bucket is private: visitors can only reach files listed in catalog.json, and only to read them.
+// This code handles /videos (page), /videos/<id> (one video), /videos/media/<file> (R2 objects)
+// and /briefings/ (two static pages in this repo, with their data and media in R2).
+// The bucket is private: visitors can only read videos listed in catalog.json and the files under briefings/.
 
 const SECURITY = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
@@ -11,9 +12,11 @@ const SECURITY = {
   "Cross-Origin-Resource-Policy": "same-origin",
 };
 const PAGE_CSP = "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://*.sharepoint.com https://teams.microsoft.com https://*.teams.microsoft.com https://*.cloud.microsoft; upgrade-insecure-requests";
+const BRIEFING_CSP = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://*.sharepoint.com https://teams.microsoft.com https://*.teams.microsoft.com https://*.cloud.microsoft; upgrade-insecure-requests";
 const KINDS = { daily: "Daily", weekly: "Weekly digest", special: "Special" };
 const ID = /^[a-z0-9][a-z0-9-]{0,80}$/;
-const TYPES = { mp4: "video/mp4", jpg: "image/jpeg" };
+const TYPES = { mp4: "video/mp4", jpg: "image/jpeg", json: "application/json; charset=utf-8" };
+const BRIEFING_FILE = /^\/(briefings)\/media\/((?:ops-room|commanders-brief)\/(?:data\.json|[0-9a-f]{32}\.(?:mp4|jpg)))$/;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -69,9 +72,25 @@ a:focus-visible,video:focus-visible{outline:3px solid #e0115f;outline-offset:2px
 async function media(request, env, url, videos) {
   const m = /^\/videos\/media\/([a-z0-9-]+)\.(mp4|jpg)$/.exec(url.pathname);
   if (!m || !videos.some((v) => v.id === m[1])) return text(404, "Not found");
-  const key = `${m[1]}.${m[2]}`;
-  const headers = new Headers({ ...SECURITY, "Content-Type": TYPES[m[2]], "Content-Security-Policy": "default-src 'none'; media-src 'self'", "Cache-Control": "public, max-age=3600", "Accept-Ranges": "bytes" });
-  if (url.searchParams.has("download")) headers.set("Content-Disposition", `attachment; filename="sg-cyber-watch-${key}"`);
+  return serve(request, env, url, `${m[1]}.${m[2]}`, `sg-cyber-watch-${m[1]}.${m[2]}`);
+}
+
+async function briefing(request, env, url) {
+  if (url.pathname.startsWith("/briefings/media/")) {
+    const m = BRIEFING_FILE.exec(url.pathname);
+    return m ? serve(request, env, url, `${m[1]}/${m[2]}`, `sg-cyber-watch-${m[2].replace("/", "-")}`) : text(404, "Not found");
+  }
+  const res = await env.ASSETS.fetch(request);
+  const out = new Response(res.body, res);
+  out.headers.set("Content-Security-Policy", BRIEFING_CSP);
+  return out;
+}
+
+// Sends one R2 object, with ranges, ETags and an optional download name.
+async function serve(request, env, url, key, name) {
+  const type = key.split(".").pop();
+  const headers = new Headers({ ...SECURITY, "Content-Type": TYPES[type], "Content-Security-Policy": "default-src 'none'; media-src 'self'", "Cache-Control": type === "json" ? "public, max-age=300, must-revalidate" : "public, max-age=3600", "Accept-Ranges": "bytes" });
+  if (url.searchParams.has("download")) headers.set("Content-Disposition", `attachment; filename="${name}"`);
 
   if (request.method === "HEAD") {
     const head = await env.VIDEOS.head(key);
@@ -111,8 +130,11 @@ async function media(request, env, url, videos) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== "/videos" && !url.pathname.startsWith("/videos/")) return env.ASSETS.fetch(request);
+    const isBriefing = url.pathname.startsWith("/briefings/");
+    if (!isBriefing && url.pathname !== "/videos" && !url.pathname.startsWith("/videos/")) return env.ASSETS.fetch(request);
     if (request.method !== "GET" && request.method !== "HEAD") return text(405, "Method not allowed", { Allow: "GET, HEAD" });
+
+    if (isBriefing) return briefing(request, env, url);
 
     const videos = await loadCatalog(env);
     if (url.pathname.startsWith("/videos/media/")) return media(request, env, url, videos);

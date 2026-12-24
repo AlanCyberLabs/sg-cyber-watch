@@ -12,3 +12,6 @@ GitHub Pages ignores these files.
 
 `src/worker.js` serves the video pages at `/videos` from the private R2 bucket `sg-cyber-watch-videos` (binding `VIDEOS`).
 Only videos listed in the bucket's `catalog.json` are public. No keys or videos are kept in this repo.
+
+`briefings/` holds the Ops Room Briefing and Commander's Brief pages. The Worker serves them at `/briefings/ops-room` and
+`/briefings/commanders-brief`, with their data and recordings read from `briefings/` in the same bucket.
