@@ -7,7 +7,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/videos", "/videos/*"]
+    "run_worker_first": ["/videos", "/videos/*", "/briefings/*"]
   },
   // The bucket must exist before this is deployed, or the deploy fails.
   "r2_buckets": [

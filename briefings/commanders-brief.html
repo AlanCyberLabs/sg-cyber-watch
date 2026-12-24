@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commander's Brief · SG Cyber Watch</title>
+<meta name="description" content="A narrated walk through the Singapore cyber picture on a map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&amp;family=Red+Hat+Text:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/briefings/page.css"><link rel="stylesheet" href="/briefings/commanders-brief.css">
+<script src="/briefings/dash.js" defer></script><script src="/briefings/commanders-brief.js" defer></script>
+</head><body><div class="pg">
+<div class="pg-bar"><a href="/">&larr; Singapore Cyber Watch</a></div>
+<p id="load-error" role="alert" hidden>The briefing could not be loaded. Please refresh the page or try again later.</p>
+<div id="dash-root" data-src="/briefings/media/commanders-brief/data.json">
+<div class="cb-app">
+  <header class="cb-top" id="top-bar">
+    <div class="cb-brand"><span class="cb-logo" aria-hidden="true"></span><b>SG CYBER WATCH</b><span class="cb-sep">/</span><span>Commander's brief</span></div>
+    <span class="cb-live">As of <span data-draw="fig" data-source="win" data-field="end" data-row="0">—</span></span>
+    <dl class="cb-stats">
+      <div><dt>Window</dt><dd><span data-draw="fig" data-source="win" data-field="start" data-row="0">—</span> – <span data-draw="fig" data-source="win" data-field="end" data-row="0">—</span></dd></div>
+      <div><dt>Incidents</dt><dd><span data-draw="fig" data-source="win" data-field="incidents" data-row="0">—</span></dd></div>
+      <div><dt>Tension index</dt><dd><span data-draw="fig" data-source="win" data-field="index" data-row="0">—</span><small>/100</small></dd></div>
+      <div><dt>Threat level</dt><dd class="cb-lvl"><span data-draw="fig" data-source="win" data-field="level_up" data-row="0">—</span></dd></div>
+    </dl>
+  </header>
+
+  <div class="cb-main">
+  <div class="vs">
+  <section class="vs-stage"><div class="vs-in">
+    <div class="cb-map" data-draw="map" data-source="pins geo districts" id="brief-map"></div>
+    <p class="cb-hud" data-draw="hud" aria-hidden="true"></p>
+    <p class="cb-key" aria-hidden="true"><span class="is-c">Confirmed</span><span class="is-u">Claimed</span><span>Pins mark sector districts, not company sites</span></p>
+    <div class="vs-chapters">
+
+      <article class="vs-ch cb-title">
+        <p class="vs-label">Daily brief · Unclassified, open source</p>
+        <h2>Singapore cyber picture: threat level <span class="cb-level" data-draw="fig" data-source="win" data-field="level_up" data-row="0">—</span></h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card" data-embeddable id="card-index"><div class="cb-hero">
+          <p class="cb-k">Cyber tension index</p>
+          <div class="cb-big"><span class="cb-real" data-draw="fig" data-source="win" data-field="index" data-row="0">—</span><span class="cb-copy" data-draw="copy" aria-hidden="true"></span></div>
+          <p class="cb-unit">out of 100 · <span data-draw="fig" data-source="win" data-field="incidents" data-row="0">—</span> incidents, <span data-draw="fig" data-source="win" data-field="start" data-row="0">—</span> to <span data-draw="fig" data-source="win" data-field="end" data-row="0">—</span></p>
+          <p class="cb-roster">Briefing: duty officer · sector analyst · threat intel · GRC · regulatory liaison · chief of staff</p>
+        </div></div>
+        <p class="vs-src">SG Cyber Watch feed: CNA, ST, AsiaOne, CSA/SingCERT, PDPC, MAS, leak-site trackers. Runs about <span class="vs-runs" data-draw="runs">—</span> seconds, narrated with recorded open-source voices.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Situation · Duty officer</p>
+        <h2><span data-draw="fig" data-source="win" data-field="confirmed" data-row="0">—</span> of <span data-draw="fig" data-source="win" data-field="incidents" data-row="0">—</span> incidents are confirmed; the rest are gang claims</h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card"><div class="cb-units" data-draw="units" data-source="win" id="chart-units"></div></div>
+        <p class="vs-src">One square per incident. Confirmed: stated by the organisation, a regulator or the press. Claimed: leak site only.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Happening now · Watch officer</p>
+        <h2>Latest signal: <span data-draw="fig" data-source="pins" data-field="said" data-row="0">—</span></h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card"><ol class="cb-latest" data-draw="latest" data-source="pins" id="list-latest"></ol></div>
+        <p class="vs-src">The four newest incidents in the feed, newest first.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Targets · Sector analyst</p>
+        <h2><span data-draw="fig" data-source="win" data-field="top_sector" data-row="0">—</span> is the most targeted sector</h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card" data-embeddable id="chart-sectors"><div class="cb-bars" data-draw="sectors" data-source="sectors"></div></div>
+        <p class="vs-src">Incidents by sector, confirmed and claimed.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Impact · Threat intel officer</p>
+        <h2>Largest exposure: <span data-draw="fig" data-source="win" data-field="biggest" data-row="0">—</span></h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card" data-embeddable id="chart-scale"><div class="cb-bars" data-draw="scale" data-source="scale"></div></div>
+        <p class="vs-src">People affected, where a figure was given. On the map, pin size follows it.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Data taken · Threat intel officer</p>
+        <h2>Most common data lost: <span data-draw="fig" data-source="win" data-field="top_exposed" data-row="0">—</span></h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card" data-embeddable id="chart-exposed"><div class="cb-bars" data-draw="exposed" data-source="exposed"></div></div>
+        <p class="vs-src">Incidents by type of data exposed; one can expose several. Lit pins: identity data exposed.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Disclosure · GRC officer</p>
+        <h2>Organisations took a median of <span data-draw="fig" data-source="win" data-field="median_days" data-row="0">—</span> days to go public</h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card" data-embeddable id="chart-speed"><div class="cb-lolly" data-draw="speed" data-source="speed"></div></div>
+        <p class="vs-src">Detection to public disclosure, where both dates are known. Dashed: PDPA 3-day PDPC window, for reference.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Regulators · Regulatory liaison</p>
+        <h2>CSA put out <span data-draw="fig" data-source="win" data-field="csa" data-row="0">—</span> of <span data-draw="fig" data-source="win" data-field="reg_total" data-row="0">—</span> regulator publications</h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card" data-embeddable id="chart-regs"><div class="cb-tiles" data-draw="regs" data-source="regs"></div></div>
+        <p class="vs-src">CSA/SingCERT alerts and advisories, PDPC decisions and statements, MAS and other agencies.</p>
+      </article>
+
+      <article class="vs-ch">
+        <p class="vs-label">Decisions · Chief of staff</p>
+        <h2>Four decisions for the commander</h2>
+        <div class="vs-say"></div>
+        <div class="vs-draw cb-card" id="chart-acts"><ol class="cb-acts">
+          <li><b>Test ransomware recovery</b><span class="cb-desc">Offline backups, a timed restore drill, a rule for extortion demands.</span><em><span data-draw="fig" data-source="acts" data-field="n" data-row="0">—</span> incidents</em><i class="cb-meter" data-draw="meter" data-source="acts" data-row="0"></i></li>
+          <li><b>Rehearse detection and the PDPC clock</b><span class="cb-desc">Alerts on bulk data pulls; a tabletop that reaches the 3-day decision.</span><em><span data-draw="fig" data-source="acts" data-field="n" data-row="1">—</span> incidents</em><i class="cb-meter" data-draw="meter" data-source="acts" data-row="1"></i></li>
+          <li><b>Cut the NRIC data we hold</b><span class="cb-desc">Retention review; mask or drop NRIC where it is no longer needed.</span><em><span data-draw="fig" data-source="acts" data-field="n" data-row="2">—</span> incidents</em><i class="cb-meter" data-draw="meter" data-source="acts" data-row="2"></i></li>
+          <li><b>Hold vendors and access to account</b><span class="cb-desc">Phishing-resistant MFA; breach-notice terms and audits for key vendors.</span><em><span data-draw="fig" data-source="acts" data-field="n" data-row="3">—</span> incidents</em><i class="cb-meter" data-draw="meter" data-source="acts" data-row="3"></i></li>
+        </ol></div>
+        <p class="vs-src">Incidents whose lessons point to each control area; bars show their share of all incidents.</p>
+      </article>
+
+    </div>
+    <div class="vs-caps" lang="en-SG">
+      <p class="vs-cap"><span class="vs-s">Commander, this is the Singapore cyber brief for the 30 days to <span data-draw="fig" data-source="win" data-field="end" data-row="0">—</span>.</span> <span class="vs-s">We logged <span data-draw="fig" data-source="win" data-field="incidents" data-row="0">—</span> incidents at Singapore-linked organisations.</span> <span class="vs-s">The cyber tension index stands at <span data-draw="fig" data-source="win" data-field="index" data-row="0">—</span> out of 100, which we rate <span data-draw="fig" data-source="win" data-field="level" data-row="0">—</span>.</span></p>
+      <p class="vs-cap"><span class="vs-s">Of the <span data-draw="fig" data-source="win" data-field="incidents" data-row="0">—</span> incidents, <span data-draw="fig" data-source="win" data-field="confirmed" data-row="0">—</span> are confirmed by the organisation, a regulator or the press.</span> <span class="vs-s">The other <span data-draw="fig" data-source="win" data-field="claimed" data-row="0">—</span> are ransomware gang claims on leak sites, not yet verified.</span></p>
+      <p class="vs-cap"><span class="vs-s">Happening now: the latest signal is <span data-draw="fig" data-source="pins" data-field="said" data-row="0">—</span>, on <span data-draw="fig" data-source="pins" data-field="day" data-row="0">—</span>.</span> <span class="vs-s">Before that came <span data-draw="fig" data-source="pins" data-field="said" data-row="1">—</span>,</span> <span class="vs-s">then <span data-draw="fig" data-source="pins" data-field="said" data-row="2">—</span>,</span> <span class="vs-s">and <span data-draw="fig" data-source="pins" data-field="said" data-row="3">—</span>.</span></p>
+      <p class="vs-cap"><span class="vs-s"><span data-draw="fig" data-source="win" data-field="top_sector" data-row="0">—</span> took the most hits, with <span data-draw="fig" data-source="win" data-field="top_n" data-row="0">—</span> incidents.</span> <span class="vs-s">Next is <span data-draw="fig" data-source="win" data-field="second_sector" data-row="0">—</span>, with <span data-draw="fig" data-source="win" data-field="second_n" data-row="0">—</span>.</span></p>
+      <p class="vs-cap"><span class="vs-s">The largest exposure was <span data-draw="fig" data-source="win" data-field="biggest" data-row="0">—</span>, with about <span data-draw="fig" data-source="win" data-field="biggest_said" data-row="0">—</span> people affected.</span> <span class="vs-s">Only <span data-draw="fig" data-source="win" data-field="with_count" data-row="0">—</span> incidents have said how many people were hit.</span></p>
+      <p class="vs-cap"><span class="vs-s">The most common loss was <span data-draw="fig" data-source="win" data-field="top_exposed_said" data-row="0">—</span>, in <span data-draw="fig" data-source="win" data-field="top_exposed_n" data-row="0">—</span> incidents.</span> <span class="vs-s">Identity data, such as NRIC numbers, was exposed in <span data-draw="fig" data-source="win" data-field="n_identity" data-row="0">—</span>.</span> <span class="vs-s">In <span data-draw="fig" data-source="win" data-field="n_unknown" data-row="0">—</span>, the organisation has not said what was taken.</span></p>
+      <p class="vs-cap"><span class="vs-s">Where both dates are known, organisations took a median of <span data-draw="fig" data-source="win" data-field="median_days" data-row="0">—</span> days to go public.</span> <span class="vs-s">The slowest took <span data-draw="fig" data-source="win" data-field="max_days" data-row="0">—</span> days.</span> <span class="vs-s">For comparison, the PDPA gives three days to notify the PDPC.</span></p>
+      <p class="vs-cap"><span class="vs-s">CSA and SingCERT put out <span data-draw="fig" data-source="win" data-field="csa" data-row="0">—</span> alerts and advisories in the period.</span> <span class="vs-s">PDPC, MAS and other agencies added <span data-draw="fig" data-source="win" data-field="other_reg" data-row="0">—</span> statements and decisions.</span></p>
+      <p class="vs-cap"><span class="vs-s">Commander, four decisions for you.</span> <span class="vs-s">First, test ransomware recovery.</span> <span class="vs-s">Second, rehearse detection and the PDPC clock.</span> <span class="vs-s">Third, cut the NRIC data we hold.</span> <span class="vs-s">Fourth, hold vendors and access to account.</span></p>
+    </div>
+    <div class="vs-line">
+      <button class="vs-mk" aria-label="Daily brief"><i></i></button>
+      <button class="vs-mk" aria-label="Situation"><i></i></button>
+      <button class="vs-mk" aria-label="Happening now"><i></i></button>
+      <button class="vs-mk" aria-label="Targets"><i></i></button>
+      <button class="vs-mk" aria-label="Impact"><i></i></button>
+      <button class="vs-mk" aria-label="Data taken"><i></i></button>
+      <button class="vs-mk" aria-label="Disclosure"><i></i></button>
+      <button class="vs-mk" aria-label="Regulators"><i></i></button>
+      <button class="vs-mk" aria-label="Decisions"><i></i></button>
+    </div>
+<div class="vs-controls">
+      <button class="vs-toggle" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.44 3.682L11.59 6.765C12.022 7.024 12.286 7.497 12.286 8C12.286 8.503 12.022 8.976 11.59 9.235L6.44 12.318C6.241 12.437 6.014 12.5 5.782 12.5C5.074 12.5 4.5 11.926 4.5 11.218L4.5 4.782C4.5 4.074 5.074 3.5 5.782 3.5C6.014 3.5 6.241 3.563 6.44 3.682Z"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="3" height="9" rx=".75"/><rect x="9.5" y="3.5" width="3" height="9" rx=".75"/></svg></button>
+      <button class="vs-back" aria-label="Back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5"/></svg></button><button class="vs-next" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg></button>
+      <button class="vs-sound" aria-label="Narration voice" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.9 5.5C13.284 6.25 13.5 7.1 13.5 8C13.5 8.9 13.284 9.75 12.9 10.5M10.599 6.5C10.854 6.941 11 7.454 11 8C11 8.546 10.854 9.059 10.599 9.5M8.5 12.899C8.5 13.328 8 13.558 7.671 13.275L4.783 10.748C4.6 10.588 4.367 10.5 4.124 10.5L3.5 10.5C2.948 10.5 2.5 10.053 2.5 9.5L2.5 6.75M5.768 4.391L7.671 2.726C8 2.443 8.5 2.672 8.5 3.102L8.5 7.25M2.5 4L11 12.5"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.9 5.5C13.284 6.25 13.5 7.1 13.5 8C13.5 8.9 13.284 9.75 12.9 10.5M10.599 6.5C10.854 6.941 11 7.454 11 8C11 8.546 10.854 9.059 10.599 9.5M3.5 5.5L4.124 5.5C4.366 5.5 4.6 5.412 4.783 5.253L7.671 2.726C8 2.443 8.5 2.672 8.5 3.102L8.5 12.899C8.5 13.328 8 13.558 7.671 13.275L4.783 10.748C4.6 10.588 4.367 10.5 4.124 10.5L3.5 10.5C2.948 10.5 2.5 10.053 2.5 9.5L2.5 6.5C2.5 5.948 2.948 5.5 3.5 5.5Z"/></svg></button>
+      <button class="vs-cc" aria-label="CC, captions" aria-pressed="true">CC</button>
+    </div>
+        <p class="vs-now" aria-live="polite" data-draw="now"></p>
+  </div></section>
+  <i data-draw="settle"></i>
+  </div>
+
+  <aside class="cb-side" aria-label="Situation room">
+    <section class="cb-panel" id="panel-index" data-embeddable>
+      <header><h3>Cyber tension index</h3><span class="cb-chip" data-draw="fig" data-source="win" data-field="level_up" data-row="0">—</span></header>
+      <p class="cb-index"><b data-draw="fig" data-source="win" data-field="index" data-row="0">—</b><small>/100</small></p>
+      <div class="cb-factors" data-draw="factors" data-source="tension"></div>
+      <p class="cb-note">Describes the 30 days of this snapshot; it predicts nothing. Each factor scores up to 20.</p>
+    </section>
+    <section class="cb-panel cb-feed" id="panel-intel">
+      <header><h3>Intel feed</h3><span class="cb-note">Newest first</span></header>
+      <ol class="cb-intel" data-draw="intel" data-source="intel"></ol>
+    </section>
+    <section class="cb-panel" id="panel-keywords">
+      <header><h3>Keywords · 30 days</h3></header>
+      <ul class="cb-kw" data-draw="keywords" data-source="keywords"></ul>
+    </section>
+  </aside>
+  </div>
+  <p class="cb-foot">Open-source monitoring, not an official government source. Map: Natural Earth; incident pins sit at a district typical of each sector. This page is a snapshot covering the 30 days up to its newest item; the <a href="/">dashboard</a> has the latest.</p>
+</div>
+</div>
+</div></body></html>

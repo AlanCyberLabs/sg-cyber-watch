@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ops Room Briefing · SG Cyber Watch</title>
+<meta name="description" content="A short spoken briefing on the top Singapore cyber items, with what to do next.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&amp;family=Red+Hat+Text:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/briefings/page.css"><link rel="stylesheet" href="/briefings/ops-room.css">
+<script src="/briefings/dash.js" defer></script><script src="/briefings/ops-room.js" defer></script>
+</head><body><div class="pg">
+<div class="pg-bar"><a href="/">&larr; Singapore Cyber Watch</a></div>
+<p id="load-error" role="alert" hidden>The briefing could not be loaded. Please refresh the page or try again later.</p>
+<div id="dash-root" data-src="/briefings/media/ops-room/data.json">
+<div class="or-app">
+  <header class="or-top" id="top-bar">
+    <div class="or-brand"><span class="or-logo" aria-hidden="true"></span><b>SG CYBER WATCH</b><span class="or-sep">/</span><span>Ops room briefing</span></div>
+    <span class="or-live">Spoken briefing, with video</span>
+    <dl class="or-stats">
+      <div><dt>Briefing</dt><dd data-draw="fig" data-source="info" data-field="date_said" data-row="0">—</dd></div>
+      <div><dt>Items</dt><dd data-draw="fig" data-source="info" data-field="items" data-row="0">—</dd></div>
+      <div><dt>Words</dt><dd data-draw="fig" data-source="info" data-field="words" data-row="0">—</dd></div>
+      <div><dt>Spoken</dt><dd>about <span data-draw="fig" data-source="info" data-field="minutes" data-row="0">—</span> min</dd></div>
+    </dl>
+  </header>
+
+  <div class="or-main">
+    <section class="or-script" id="script" aria-label="Briefing script">
+      <p class="or-kicker">Transcript · unclassified, open source · <span data-draw="fig" data-source="info" data-field="generated" data-row="0">—</span></p>
+      <div class="or-player">
+        <button class="or-play" type="button" id="or-play" aria-label="Play the briefing aloud" aria-pressed="false" disabled><svg class="or-ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.44 3.682L11.59 6.765C12.022 7.024 12.286 7.497 12.286 8C12.286 8.503 12.022 8.976 11.59 9.235L6.44 12.318C6.241 12.437 6.014 12.5 5.782 12.5C5.074 12.5 4.5 11.926 4.5 11.218L4.5 4.782C4.5 4.074 5.074 3.5 5.782 3.5C6.014 3.5 6.241 3.563 6.44 3.682Z"/></svg><svg class="or-ico-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="3" height="9" rx=".75"/><rect x="9.5" y="3.5" width="3" height="9" rx=".75"/></svg><span class="or-play-go">Play briefing</span><span class="or-play-stop">Pause</span></button>
+        <span class="or-voice">Recorded voice · <span data-draw="fig" data-source="info" data-field="voice" data-row="0">—</span></span>
+        <span class="or-hint">Click any line to play from there.</span>
+      </div>
+      <div class="or-read" lang="en-SG">
+        <article class="or-item" id="item-1" data-item="1"><div class="or-lines" data-draw="lines" data-source="script" data-item="1"></div></article>
+        <article class="or-item" id="item-2" data-item="2"><div class="or-lines" data-draw="lines" data-source="script" data-item="2"></div></article>
+        <article class="or-item" id="item-3" data-item="3"><div class="or-lines" data-draw="lines" data-source="script" data-item="3"></div></article>
+        <article class="or-item" id="item-4" data-item="4"><div class="or-lines" data-draw="lines" data-source="script" data-item="4"></div></article>
+        <article class="or-item or-close" id="item-close"><p class="or-line is-officer"><b class="or-who">OFFICER:</b> <span>Copy sir, monitoring all sectors.</span></p></article>
+      </div>
+    </section>
+
+    <aside class="or-side" aria-label="Video and item board">
+      <section class="or-panel or-vid" id="panel-video" data-embeddable>
+        <header><h3>Video briefing</h3><span class="or-note">Phone format · <span data-draw="fig" data-source="vinfo" data-field="length" data-row="0">—</span></span></header>
+        <div class="or-video" data-draw="video" data-source="video"></div>
+        <p class="or-note or-vnote" data-draw="fig" data-source="vinfo" data-field="status" data-row="0">—</p>
+      </section>
+      <section class="or-panel" id="panel-board" data-embeddable>
+        <header><h3>Item board</h3><span class="or-note">Source and confidence</span></header>
+        <ol class="or-board" data-draw="board" data-source="board"></ol>
+      </section>
+      <section class="or-panel" id="panel-sync">
+        <header><h3>About this briefing</h3></header>
+        <dl class="or-sync">
+          <div><dt>Script written</dt><dd data-draw="fig" data-source="info" data-field="generated" data-row="0">—</dd></div>
+          <div><dt>Newest feed item used</dt><dd data-draw="fig" data-source="info" data-field="script_newest" data-row="0">—</dd></div>
+          <div><dt>Voice track</dt><dd data-draw="fig" data-source="info" data-field="voice" data-row="0">—</dd></div>
+        </dl>
+        <p class="or-note">Main data: the SG Cyber Watch feed, checked against the 24 hours of reputable reporting before it was written. Claims by attackers are never stated as fact.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+</div>
+</div></body></html>
